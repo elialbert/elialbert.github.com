@@ -1,6 +1,11 @@
 {
   "name": "crumbleblog",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "elialbert.com", "custom_domain": true },
+    { "pattern": "www.elialbert.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "public",
     "not_found_handling": "404-page"
