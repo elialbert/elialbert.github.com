@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- $sec := .Params.group_section -}}
+{{- $param := .Params.group_by -}}
+{{- $label := cond (eq $param "tags") "Tag" "Category" -}}
+<div class="row listrecent">
+{{- range partial "groups-data.html" (dict "pages" (where site.RegularPages "Section" $sec) "param" $param "alpha" (ne $sec "blog")) }}
+<div class="section-title col-md-12 mt-4">
+<h2 id="{{ .name | replace " " "-" }}">{{ $label }} <span class="text-capitalize">{{ .name }}</span></h2>
+</div>
+{{- range .pages.ByDate.Reverse }}{{ partial "postbox.html" . }}{{ end }}
+{{- end }}
+</div>
+{{ end }}

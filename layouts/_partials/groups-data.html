@@ -1,0 +1,21 @@
+{{- /* Groups pages by a list param (categories/tags). Returns a slice of {name, pages}.
+       .alpha: sort names alphabetically; otherwise first-seen order walking oldest to newest
+       (what Jekyll's site.categories did). Pages within a group are newest first. */ -}}
+{{- $map := dict -}}
+{{- $order := slice -}}
+{{- range (.pages.ByDate) -}}
+  {{- $pg := . -}}
+  {{- range (index $pg.Params $.param) | default slice -}}
+    {{- $k := . | string | strings.TrimSpace -}}
+    {{- if $k -}}
+      {{- if not (isset $map $k) }}{{ $order = $order | append $k }}{{ end -}}
+      {{- $map = merge $map (dict $k (append $pg (index $map $k | default slice))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if .alpha }}{{ $order = sort $order }}{{ end -}}
+{{- $out := slice -}}
+{{- range $order -}}
+  {{- $out = $out | append (dict "name" . "pages" (index $map .)) -}}
+{{- end -}}
+{{- return $out -}}

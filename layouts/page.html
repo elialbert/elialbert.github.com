@@ -1,0 +1,110 @@
+{{ define "main" }}
+{{- $sec := .Section -}}
+{{- $cat := cond (eq $sec "blog") "/categories/" (printf "/%s/categories.html" $sec) -}}
+{{- $tag := cond (eq $sec "blog") "/tags/" (printf "/%s/tags.html" $sec) -}}
+<div class="container">
+    <div class="row">
+
+        <!-- Post Share -->
+        <div class="col-md-2 pl-0">
+            <div class="share sticky-top sticky-top-offset">
+                <p>Share</p>
+                <ul>
+                    <li class="ml-1 mr-1">
+                        <a target="_blank" href="https://twitter.com/intent/tweet?text={{ .Title }}&url={{ .Permalink }}" onclick="window.open(this.href, 'twitter-share', 'width=550,height=235');return false;"><i class="fab fa-twitter"></i></a>
+                    </li>
+                    <li class="ml-1 mr-1">
+                        <a target="_blank" href="https://facebook.com/sharer.php?u={{ .Permalink }}" onclick="window.open(this.href, 'facebook-share', 'width=550,height=435');return false;"><i class="fab fa-facebook-f"></i></a>
+                    </li>
+                    <li class="ml-1 mr-1">
+                        <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url={{ .Permalink }}" onclick="window.open(this.href, 'width=550,height=435');return false;"><i class="fab fa-linkedin-in"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-9 flex-first flex-md-unordered">
+            <div class="mainheading">
+
+                <!-- Author Box -->
+                <div class="row post-top-meta">
+                    <div class="col-xs-12 col-md-3 col-lg-2 text-center text-md-left mb-4 mb-md-0">
+                        <img class="author-thumb" src="https://www.gravatar.com/avatar/{{ site.Params.gravatar }}?s=250&d=mm&r=x" alt="{{ site.Params.authorName }}">
+                    </div>
+                    <div class="col-xs-12 col-md-9 col-lg-10 text-center text-md-left">
+                        <a target="_blank" class="link-dark" href="{{ site.Params.authorWeb }}">{{ site.Params.authorName }}</a><a target="_blank" href="{{ site.Params.authorFollow }}" class="btn follow">Follow</a>
+                        <span class="author-description"></span>
+                    </div>
+                </div>
+
+                <h1 class="posttitle" data-pagefind-meta="title">{{ .Title }}</h1>
+            </div>
+
+            {{- if and .Params.image (ne .Params.iii true) }}
+            <img class="featured-image img-fluid" src="{{ partial "imgurl.html" .Params.image }}" alt="{{ .Title }}">
+            {{- end }}
+
+            <div class="article-post" data-pagefind-body>
+                {{- if eq $sec "tech-blog" }}<div class="tech-post">{{ .Content }}</div>
+                {{- else if eq $sec "bits" }}<div class="bit-post">{{ .Content }}</div>
+                {{- else }}{{ .Content }}{{ end }}
+            </div>
+
+            {{- if .Params.rating }}
+            <div class="rating mb-4 d-flex align-items-center">
+                <strong class="mr-1">Rating:</strong> {{ partial "stars.html" . }}
+            </div>
+            {{- end }}
+
+            <p>
+            <small>
+                <span class="post-date"><time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time></span>
+                {{- with .Params.last_modified_at }}
+                (Updated: <time datetime="{{ . }}" itemprop="dateModified">{{ (time.AsTime .).Format "Jan 2, 2006" }}</time>)
+                {{- end }}
+            </small>
+            </p>
+
+            <div class="after-post-cats">
+                <ul class="tags mb-4">
+                    {{- range sort (.Params.categories | default slice) }}
+                    <li><a class="smoothscroll" href="{{ $cat }}#{{ . | replace " " "-" }}">{{ . }}</a></li>
+                    {{- end }}
+                </ul>
+            </div>
+
+            <div class="after-post-tags">
+                <ul class="tags">
+                    {{- range sort (.Params.tags | default slice) }}
+                    <li><a class="smoothscroll" href="{{ $tag }}#{{ . | replace " " "-" }}">#{{ . }}</a></li>
+                    {{- end }}
+                </ul>
+            </div>
+
+            <div class="row PageNavigation d-flex justify-content-between font-weight-bold">
+            {{- with .PrevInSection }}
+            <a class="prev d-block col-md-6" href="{{ .Permalink }}"> &laquo; {{ .Title }}</a>
+            {{- end }}
+            {{- with .NextInSection }}
+            <a class="next d-block col-md-6 text-lg-right" href="{{ .Permalink }}">{{ .Title }} &raquo; </a>
+            {{- end }}
+            <div class="clearfix"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{{- with .Params.rating }}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org/",
+  "@type": "Review",
+  "itemReviewed": {"@type": "Thing", "name": {{ $.Title | jsonify }}},
+  "author": {"@type": "Person", "name": {{ site.Params.authorName | jsonify }}},
+  "datePublished": "{{ $.Date.Format "2006-01-02" }}",
+  "reviewRating": {"@type": "Rating", "ratingValue": "{{ . }}", "bestRating": "5"}
+}
+</script>
+{{- end }}
+{{ end }}

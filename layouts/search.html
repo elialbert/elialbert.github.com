@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section>
+    <div class="section-title"><h2><span>Search</span></h2></div>
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+    <div id="search"></div>
+    <script src="/pagefind/pagefind-ui.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        new PagefindUI({ element: '#search', showImages: false, resetStyles: false, autofocus: true });
+        var q = new URLSearchParams(location.search).get('q');
+        if (q) {
+          var box = document.querySelector('#search input');
+          box.value = q;
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+    </script>
+</section>
+{{ end }}

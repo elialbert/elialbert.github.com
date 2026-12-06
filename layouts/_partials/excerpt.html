@@ -1,0 +1,12 @@
+{{- /* Jekyll's `excerpt | strip_html | truncatewords:N`: front-matter excerpt, else the first paragraph. */ -}}
+{{- $p := .page -}}
+{{- $t := "" -}}
+{{- with $p.Params.excerpt -}}
+  {{- $t = . | markdownify | plainify | htmlUnescape -}}
+{{- else -}}
+  {{- with findRE `(?s)<p>.*?</p>` $p.Content 1 -}}
+    {{- $t = index . 0 | plainify | htmlUnescape -}}
+  {{- end -}}
+{{- end -}}
+{{- $w := split (strings.TrimSpace (replaceRE `\s+` " " $t)) " " -}}
+{{- if gt (len $w) .n -}}{{ delimit (first .n $w) " " }}...{{- else -}}{{ delimit $w " " }}{{- end -}}

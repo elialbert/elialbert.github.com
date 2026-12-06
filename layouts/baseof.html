@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<!-- The palette lives on S3. Warm that connection and start the request here,
+     ahead of the stylesheets, so it is in flight for the rest of the parse. -->
+<link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
+<script src="/media/qs-palette.js"></script>
+
+<link rel="icon" href="/assets/images/favicon.ico">
+
+<title>{{ .Title }} | {{ site.Title }}</title>
+{{ partial "seo.html" . }}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+<link href="/assets/css/screen.css" rel="stylesheet">
+<link href="/assets/css/main.css" rel="stylesheet">
+
+<!-- Replay the palette this browser saw last, before first paint. Has to sit
+     after the stylesheets, because it reads --qs-page-bg back out of them. -->
+<script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var bg = getComputedStyle(root).getPropertyValue('--qs-page-bg').trim();
+      var vars = (JSON.parse(localStorage.getItem('qs-palette-v4')) || {}).vars;
+      var cached = vars && vars[bg];
+      for (var name in cached) root.style.setProperty(name, cached[name]);
+    } catch (e) { /* no storage, no cache: fall through to the defaults */ }
+  })();
+</script>
+
+<script src="/assets/js/jquery.min.js"></script>
+</head>
+
+<body>
+	<!-- defer loading of font and font awesome -->
+	<noscript id="deferred-styles">
+		<link href="https://fonts.googleapis.com/css?family=Righteous%7CMerriweather:300,300i,400,400i,700,700i" rel="stylesheet">
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+	</noscript>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top mediumnavigation nav-down">
+    <div class="container pr-0">
+    <a class="navbar-brand" href="/">
+        <img src="/{{ site.Params.logo }}" alt="{{ site.Title }}">
+    </a>
+    {{ site.Params.description }}
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMediumish" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMediumish">
+        <ul class="navbar-nav ml-auto">
+            {{- $here := .RelPermalink }}
+            {{- range slice (dict "n" "Home" "u" "/") (dict "n" "Essays" "u" "/blog/") (dict "n" "Tech" "u" "/tech-blog/") (dict "n" "Bits" "u" "/bits/") }}
+            <li class="nav-item{{ if eq $here .u }} active{{ end }}">
+            <a class="nav-link" href="{{ .u }}">{{ .n }}</a>
+            </li>
+            {{- end }}
+            <form class="bd-search" action="/search/" method="get" role="search">
+                <input type="text" class="form-control text-small launch-modal-search" name="q" maxlength="255" placeholder="Search..." aria-label="Search"/>
+            </form>
+        </ul>
+    </div>
+    </div>
+</nav>
+
+<div class="site-content">
+
+<div class="container">
+
+<div class="mainheading">
+    <h1 class="sitetitle"><a href="/blog" style="color: rgb(33, 37, 41);">{{ site.Title }}</a></h1>
+    <a href='https://bsky.app/profile/elialbert.com' target='_blank'>
+        <p class='lead twitter-quote'>
+        </p>
+    </a>
+</div>
+
+<div class="main-content">
+    {{ block "main" . }}{{ end }}
+</div>
+
+</div>
+
+<div class="jumbotron fortags">
+	<div class="d-md-flex h-100">
+		<div class="col-md-4 transpdark align-self-center text-center h-100">
+            <div class="d-md-flex align-items-center justify-content-center h-100">
+                <h2 class="d-md-block align-self-center py-1 font-weight-light">Explore <span class="d-none d-md-inline">→</span></h2>
+            </div>
+		</div>
+		<div class="col-md-8 p-5 align-self-center text-center">
+            {{- range partial "groups-data.html" (dict "pages" (where site.RegularPages "Section" "blog") "param" "categories") }}
+            <a class="mt-1 mb-1" href="/categories/#{{ .name | replace " " "-" }}">{{ .name }} ({{ len .pages }})</a>
+            {{- end }}
+		</div>
+	</div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-sm-6 text-center text-lg-left">
+                Copyright © {{ now.Year }} {{ site.Title }}
+            </div>
+        </div>
+    </div>
+</footer>
+
+</div> <!-- /.site-content -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+<script src="/assets/js/mediumish.js"></script>
+<script src="/assets/js/ie10-viewport-bug-workaround.js"></script>
+<script>
+  // Colours arrive as CSS custom properties on :root; the rules that use them
+  // live in assets/css/main.css.
+  QSPalette.load();
+</script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
+</body>
+</html>
