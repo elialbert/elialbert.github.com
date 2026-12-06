@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{- $isBlog := eq .Section "blog" -}}
+{{- $pg := dict "PageNumber" 1 "TotalPages" 1 -}}
+{{- if $isBlog }}{{ $pg = .Paginate .RegularPages }}{{ end -}}
+{{- if and $isBlog (eq $pg.PageNumber 1) }}
+<section class="featured-posts">
+    <div class="section-title">
+        <h2><span>Featured</span></h2>
+    </div>
+    <div class="row">
+    {{- range .RegularPages }}{{ if eq .Params.featured true }}
+        {{ partial "featuredbox.html" . }}
+    {{- end }}{{ end }}
+    </div>
+</section>
+{{- end }}
+
+<section class="recent-posts">
+    <div class="section-title">
+        <h2><span>{{ cond $isBlog "All Posts" .Params.heading }}</span></h2>
+    </div>
+    <div class="row listrecent">
+        {{- if $isBlog }}
+          {{- range $pg.Pages }}{{ partial "postbox.html" . }}{{ end }}
+        {{- else }}
+          {{- range .RegularPages }}{{ partial "postbox.html" . }}{{ end }}
+        {{- end }}
+    </div>
+</section>
+
+{{- if and $isBlog (gt $pg.TotalPages 1) }}
+<div class="bottompagination">
+<div class="pointerup"><i class="fa fa-caret-up"></i></div>
+<span class="navigation" role="navigation">
+<div class="pagination">
+  {{- if $pg.HasPrev }}<a class="ml-1 mr-1" href="{{ $pg.Prev.URL }}">&laquo; Prev</a>{{ else }}<span>&laquo; Prev</span>{{ end }}
+  {{- range $pg.Pagers }}
+    {{- if eq .PageNumber $pg.PageNumber }}<span class="ml-1 mr-1">{{ .PageNumber }}</span>
+    {{- else }}<a class="ml-1 mr-1" href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+  {{- end }}
+  {{- if $pg.HasNext }}<a class="ml-1 mr-1" href="{{ $pg.Next.URL }}">Next &raquo;</a>{{ else }}<span>Next &raquo;</span>{{ end }}
+</div>
+</span>
+</div>
+{{- end }}
+{{ end }}

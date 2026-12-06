@@ -1,0 +1,31 @@
+<div class="col-lg-4 col-md-6 mb-30px card-group">
+    <div class="card h-100">
+        <div class="maxthumb">
+            <a href="{{ .RelPermalink }}">
+                {{- with .Params.image }}<img class="img-fluid" src="{{ partial "imgurl.html" . }}" alt="{{ $.Title }}">{{ end -}}
+            </a>
+        </div>
+        <div class="card-body">
+            <h2 class="card-title">
+                <a class="text-dark" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                {{- with .Params.rating }}
+                <div class="mb-2 mt-2 font-weight-normal">
+                {{ partial "stars.html" $ }}
+                </div>
+                {{- end }}
+            </h2>
+            <h4 class="card-text">{{ partial "excerpt.html" (dict "page" . "n" 30) }}</h4>
+        </div>
+        <div class="card-footer bg-white">
+            <div class="wrapfooter">
+                {{ partial "author-thumb.html" . }}
+                <span class="author-meta">
+                <span class="post-name"><a target="_blank" href="{{ site.Params.authorWeb }}">{{ site.Params.authorName }}</a></span><br/>
+                <span class="post-date">{{ .Date.Format "02 Jan 2006" }}</span>
+                </span>
+                <span class="post-read-more"><a href="{{ .RelPermalink }}" title="Read Story">{{ partial "bookmark.html" }}</a></span>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>

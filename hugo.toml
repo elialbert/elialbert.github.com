@@ -1,0 +1,43 @@
+baseURL = "https://elialbert.com/"
+locale = "en-us"
+title = "crumbleblog"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = false
+titleCaseStyle = "none"
+
+[params]
+  description = "odds and ends"
+  logo = "favicon.ico"
+  authorName = "Eli Albert"
+  authorWeb = "https://elialbert.com"
+  authorFollow = "https://bsky.app/profile/elialbert.com"
+  gravatar = "22ac9ce7141685dcb4eeab6e81da8a62"
+
+# Post dates come from the file name (2019-09-29-cheesiness1.md) unless front matter sets one.
+[frontmatter]
+  date = [":filename", ":default"]
+
+[permalinks.page]
+  blog = "/blog/:slug/"
+  tech-blog = "/tech-blog/:contentbasename/"
+  bits = "/bits/:contentbasename/"
+
+[pagination]
+  pagerSize = 6
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  noClasses = true
+  style = "github"
+
+[outputFormats.feed]
+  mediaType = "application/rss+xml"
+  baseName = "feed"
+  isPlainText = true
+
+[outputs]
+  home = ["html", "feed"]
+  section = ["html"]
+  page = ["html"]

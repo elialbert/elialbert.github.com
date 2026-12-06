@@ -1,0 +1,43 @@
+<div class="col-md-6 mb-30px">
+    <div class="listfeaturedtag h-100">
+        <div class="row h-100">
+            <div class="col-12 col-md-12 col-lg-5 pr-lg-0">
+                <div class="h-100">
+                    <div class="wrapthumbnail">
+                        <a href="{{ .RelPermalink }}">
+                            {{- with .Params.image }}<img class="featured-box-img-cover" src="{{ partial "imgurl.html" . }}">{{ end -}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-12 col-lg-7">
+                <div class="h-100 card-group">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title">
+                                <a class="text-dark" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                                {{- with .Params.rating }}
+                                <div class="mb-2 mt-2 font-weight-normal">
+                                {{ partial "stars.html" $ }}
+                                </div>
+                                {{- end }}
+                            </h2>
+                            <h4 class="card-text">{{ partial "excerpt.html" (dict "page" . "n" 25) }}</h4>
+                        </div>
+                        <div class="card-footer b-0 bg-white mt-auto">
+                            <div class="wrapfooter">
+                                {{ partial "author-thumb.html" . }}
+                                <span class="author-meta">
+                                <span class="post-name"><a target="_blank" href="{{ site.Params.authorWeb }}">{{ site.Params.authorName }}</a></span><br/>
+                                <span class="post-date">{{ .Date.Format "02 Jan 2006" }}</span>
+                                </span>
+                                <span class="post-read-more"><a href="{{ .RelPermalink }}" title="Read Story">{{ partial "bookmark.html" }}</a></span>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
