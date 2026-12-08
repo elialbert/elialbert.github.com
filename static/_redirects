@@ -7,3 +7,9 @@
 /blog/page3 /blog/page/3/ 301
 /blog/page4 /blog/page/4/ 301
 /blog/page5 /blog/page/5/ 301
+
+# hnrss is a separate GitHub Pages project (elialbert/hnrss). It was served at
+# elialbert.com/hnrss/ while the apex was on GitHub Pages; Miniflux and any
+# other readers still subscribe to that URL.
+/hnrss /hnrss/ 301
+/hnrss/* https://elialbert.github.io/hnrss/:splat 301
