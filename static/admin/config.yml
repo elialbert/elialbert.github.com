@@ -2,11 +2,9 @@ backend:
   name: github
   repo: elialbert/elialbert.github.com
   branch: master
-  # Sveltia ignores site_id/site_url. "Sign In with GitHub" goes through
-  # Netlify's OAuth relay, which only answers for a domain registered on a
-  # Netlify site. elialbert.com left Netlify, so the relay returns 404 for it.
-  # Point it at the old Netlify subdomain instead.
-  site_domain: eloquent-salamander-efbda9.netlify.app
+  # GitHub sign-in goes through our own authenticator worker
+  # (~/Projects/sveltia-cms-auth, a GitHub App installed on this repo).
+  base_url: https://sveltia-cms-auth.elialbert.workers.dev
 
 publish_mode: editorial_workflow
 media_folder: "static/assets/uploads"
